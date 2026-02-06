@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Loyalty Cards
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A PWA for storing and managing loyalty card barcodes. Built with React, Convex, and a retro terminal aesthetic.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Node.js](https://nodejs.org/) (v22+)
+- [pnpm](https://pnpm.io/)
+- A [Convex](https://convex.dev/) account
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Copy the example env file and fill in your Convex deployment URL:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+cp .env.local.example .env.local
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Start the Convex dev server and the frontend together:
+
+```bash
+npx convex dev & pnpm dev
+```
+
+The app will be available at `http://localhost:3000`.
+
+## Deployment
+
+The app deploys to [Cloudflare Workers](https://workers.cloudflare.com/) via GitHub Actions on every push to `main`.
+
+### First-time setup
+
+1. Create a [Cloudflare API token](https://dash.cloudflare.com/profile/api-tokens) using the **"Edit Cloudflare Workers"** template.
+
+2. In your GitHub repo, go to **Settings > Secrets and variables > Actions** and add:
+
+   | Secret                 | Value                              |
+   | ---------------------- | ---------------------------------- |
+   | `CLOUDFLARE_API_TOKEN` | Your Cloudflare API token          |
+   | `VITE_CONVEX_URL`      | Your Convex deployment URL         |
+
+3. Deploy Convex backend functions to production:
+
+   ```bash
+   npx convex deploy
+   ```
+
+4. Push to `main` — GitHub Actions will build and deploy the frontend automatically.
+
+### Manual deploy
+
+```bash
+VITE_CONVEX_URL=https://your-deployment.convex.cloud pnpm build
+npx wrangler deploy
 ```

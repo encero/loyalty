@@ -10,18 +10,20 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "^5.2.8",
-    "@fontsource/fira-code": "^5.2.7",
-    "@fontsource/ibm-plex-mono": "^5.2.7",
-    "@fontsource/press-start-2p": "^5.2.7",
-    "@fontsource/space-mono": "^5.2.9",
+    "@auth/core": "^0.37.4",
+    "@convex-dev/auth": "^0.0.90",
     "@fontsource/vt323": "^5.2.7",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "barcode-detector": "^3.0.8",
+    "convex": "^1.31.7",
     "framer-motion": "^12.33.0",
+    "html5-qrcode": "^2.3.8",
+    "jsbarcode": "^3.12.3",
     "lucide-react": "^0.563.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-qr-code": "^2.0.18",
-    "react-router-dom": "^7.13.0"
+    "sonner": "^2.0.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -37,6 +39,7 @@
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
-    "vite": "^7.2.4"
+    "vite": "^7.2.4",
+    "vite-plugin-pwa": "^1.2.0"
   }
 }

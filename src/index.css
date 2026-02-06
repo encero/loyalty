@@ -2,9 +2,10 @@
 @import "@fontsource/vt323";
 
 @theme {
-  --color-phosphor-dark: #0a0f0a;
+  --color-phosphor-dark: #050805;
   --color-phosphor-green: #00ff41;
-  --color-phosphor-dim: #003b10;
+  --color-phosphor-dim: #22c55e;
+  --color-phosphor-muted: #166534;
   --color-phosphor-glow: #39ff14;
 
   --font-vt323: "VT323", monospace;
@@ -17,6 +18,7 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #050805;
 }
 
 body {
@@ -24,6 +26,7 @@ body {
   padding: 0;
   min-height: 100dvh;
   overflow-x: hidden;
+  background-color: #050805;
 }
 
 #root {
@@ -42,7 +45,7 @@ body {
     transparent 1px,
     transparent 2px
   );
-  z-index: 9999;
+  z-index: 10;
 }
 
 /* Terminal cursor blink */
@@ -58,5 +61,5 @@ body {
   inset: 0;
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  z-index: 9998;
+  z-index: 9;
 }
