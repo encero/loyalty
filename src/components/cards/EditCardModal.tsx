@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Save } from 'lucide-react';
 import { IconPicker } from '../add-card/IconPicker';
@@ -17,16 +17,16 @@ export const EditCardModal: React.FC<EditCardModalProps> = ({ card, onClose, onS
   const [color, setColor] = useState('');
   const [isFavorite, setIsFavorite] = useState(false);
   const [activeTab, setActiveTab] = useState<'info' | 'icon' | 'color'>('info');
+  const [prevCard, setPrevCard] = useState(card);
 
-  useEffect(() => {
-    if (card) {
-      setName(card.name);
-      setIcon(card.icon);
-      setColor(card.color);
-      setIsFavorite(card.isFavorite);
-      setActiveTab('info');
-    }
-  }, [card]);
+  if (card && card !== prevCard) {
+    setPrevCard(card);
+    setName(card.name);
+    setIcon(card.icon);
+    setColor(card.color);
+    setIsFavorite(card.isFavorite);
+    setActiveTab('info');
+  }
 
   const handleSave = () => {
     if (!card || !name.trim()) return;

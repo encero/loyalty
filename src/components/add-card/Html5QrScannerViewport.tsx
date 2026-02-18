@@ -1,4 +1,4 @@
-import { useEffect, useState, useImperativeHandle, forwardRef } from 'react';
+import { useEffect, useImperativeHandle, forwardRef } from 'react';
 import { useCamera } from '../../hooks/useCamera';
 import type { ScannerViewportRef, ScannerViewportProps } from './ScannerViewport';
 
@@ -7,8 +7,6 @@ const SCANNER_ELEMENT_ID = 'camera-scanner-viewport';
 export const Html5QrScannerViewport = forwardRef<ScannerViewportRef, ScannerViewportProps>(
   ({ onScan, onError, onScanningChange }, ref) => {
     const { isScanning, scannedCode, codeFormat, error, startScanning, stopScanning, reset } = useCamera();
-    const [mounted, setMounted] = useState(false);
-
     useImperativeHandle(ref, () => ({
       retry: () => {
         reset();
@@ -20,12 +18,6 @@ export const Html5QrScannerViewport = forwardRef<ScannerViewportRef, ScannerView
     }));
 
     useEffect(() => {
-      setMounted(true);
-      return () => setMounted(false);
-    }, []);
-
-    useEffect(() => {
-      if (!mounted) return;
       const timer = setTimeout(() => {
         if (document.getElementById(SCANNER_ELEMENT_ID)) {
           startScanning(SCANNER_ELEMENT_ID);
@@ -35,7 +27,7 @@ export const Html5QrScannerViewport = forwardRef<ScannerViewportRef, ScannerView
         clearTimeout(timer);
         stopScanning();
       };
-    }, [mounted, startScanning, stopScanning]);
+    }, [startScanning, stopScanning]);
 
     useEffect(() => {
       if (scannedCode && codeFormat) onScan(scannedCode, codeFormat);
