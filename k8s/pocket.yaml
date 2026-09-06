@@ -80,6 +80,8 @@ spec:
               drop:
                 - ALL
             runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
           volumeMounts:
             - name: data
               mountPath: /data
