@@ -41,11 +41,13 @@ export function Modal({
   children,
   onClose,
   wide = false,
+  className,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
   wide?: boolean;
+  className?: string;
 }) {
   const titleId = useId();
   const ref = useRef<HTMLDialogElement>(null);
@@ -63,7 +65,9 @@ export function Modal({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      className={wide ? "modal wide" : "modal"}
+      className={["modal", wide && "wide", className]
+        .filter(Boolean)
+        .join(" ")}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -300,7 +304,7 @@ export function CardView({
       </Modal>
     );
   return (
-    <Modal title={card.name} onClose={onClose} wide={large}>
+    <Modal title={card.name} onClose={onClose} className="scan-modal">
       <div className={`scan-card ${card.color} ${large ? "expanded" : ""}`}>
         <div className="scan-card-top">
           <span className="eyebrow">{card.name}</span>

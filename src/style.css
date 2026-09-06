@@ -736,6 +736,10 @@ main {
 .modal.wide {
   width: min(1000px, calc(100vw - 24px));
 }
+.modal.scan-modal {
+  width: min(640px, calc(100vw - 24px));
+  max-width: none;
+}
 .modal-heading {
   display: flex;
   align-items: center;
@@ -793,8 +797,8 @@ main {
   max-height: 200px;
 }
 .barcode.matrix svg {
-  max-width: 240px;
-  max-height: 240px;
+  max-width: min(100%, 360px);
+  max-height: 360px;
 }
 .card-number {
   font:
@@ -1518,6 +1522,24 @@ main {
   max-height: 420px;
 }
 @media (max-width: 760px) and (orientation: portrait) {
+  .modal.scan-modal {
+    width: calc(100vw - 8px);
+  }
+  .modal.scan-modal .modal-inner {
+    padding-inline: 8px;
+  }
+  .modal.scan-modal .modal-heading {
+    margin-inline: 8px;
+  }
+  .modal.scan-modal .scan-card {
+    padding-inline: 5px;
+  }
+  .modal.scan-modal .scan-card-top {
+    padding-inline: 7px;
+  }
+  .modal.scan-modal .barcode-paper {
+    padding-inline: 0;
+  }
   .modal.wide {
     width: 100vw;
     height: 100dvh;
