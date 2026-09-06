@@ -1,0 +1,131 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pocket
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pocket-data
+  namespace: pocket
+  labels:
+    app.kubernetes.io/name: pocket
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pocket
+  namespace: pocket
+  labels:
+    app.kubernetes.io/name: pocket
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pocket
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pocket
+    spec:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: pocket
+          image: ghcr.io/encero/loyalty:v2
+          imagePullPolicy: Always
+          env:
+            - name: APP_ORIGIN
+              value: https://pocket.x-api.cz
+            - name: TRUST_PROXY
+              value: "1"
+            - name: ALLOW_REGISTRATION
+              value: "true"
+          ports:
+            - name: http
+              containerPort: 3001
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 1
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            runAsNonRoot: true
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: pocket-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pocket
+  namespace: pocket
+  labels:
+    app.kubernetes.io/name: pocket
+spec:
+  selector:
+    app.kubernetes.io/name: pocket
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pocket
+  namespace: pocket
+  labels:
+    app.kubernetes.io/name: pocket
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - pocket.x-api.cz
+      secretName: pocket-tls
+  rules:
+    - host: pocket.x-api.cz
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pocket
+                port:
+                  name: http

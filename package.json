@@ -1,0 +1,62 @@
+{
+  "name": "pocket",
+  "version": "1.0.0",
+  "description": "An offline-ready, self-hosted loyalty card wallet for iPhone",
+  "scripts": {
+    "dev": "vite",
+    "server": "tsx watch server/index.ts",
+    "start": "tsx server/index.ts",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "test:production": "node scripts/production-smoke.mjs",
+    "format": "prettier --write src server shared tests scripts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/encero/loyalty.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/encero/loyalty/issues"
+  },
+  "homepage": "https://github.com/encero/loyalty#readme",
+  "dependencies": {
+    "bwip-js": "^4.11.4",
+    "compression": "^1.8.1",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "idb": "^8.0.3",
+    "lucide-react": "^1.41.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tsx": "^4.23.13",
+    "zod": "^4.5.4",
+    "zxing-wasm": "^3.1.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "@types/compression": "^1.8.1",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.4.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "prettier": "^3.9.6",
+    "sharp": "^0.35.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

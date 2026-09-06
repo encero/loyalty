@@ -1,0 +1,17 @@
+services:
+  pocket:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-3001}:3001"
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN in .env to your HTTPS URL}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+    volumes:
+      - pocket-data:/data
+    init: true
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  pocket-data:
