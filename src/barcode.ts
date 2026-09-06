@@ -1,5 +1,6 @@
 import {
   code128,
+  gs1_128,
   ean13,
   ean8,
   upca,
@@ -17,6 +18,7 @@ import {
 import { barcodeTypes, valueError, type Card } from "../shared/card";
 const encoders = {
   Code128: code128,
+  GS1128: gs1_128,
   EAN13: ean13,
   EAN8: ean8,
   UPCA: upca,

@@ -7,9 +7,9 @@ Verified on 2026-09-06 in the development workspace, using Node 24.13.0 and Play
 | Check                                                      | Result                                                                 |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
 | TypeScript and production build                            | Passed                                                                 |
-| API + barcode tests (`npm test`)                           | 18 passed                                                              |
-| Chromium behavioral/accessibility tests                    | 9 passed                                                               |
-| iPhone-sized WebKit behavioral/accessibility tests         | 8 passed; 1 simulated-camera test intentionally skipped                |
+| API + barcode tests (`npm test`)                           | 20 passed                                                              |
+| Chromium behavioral/accessibility tests                    | 10 passed                                                              |
+| iPhone-sized WebKit behavioral/accessibility tests         | GS1-128 flow passed; full run: 8 passed, 1 failed, 1 skipped            |
 | Clean production-only dependency install and runtime smoke | Passed                                                                 |
 | Dependency audit                                           | 0 reported vulnerabilities                                             |
 | Compose YAML syntax                                        | Parsed successfully; Docker runtime not available                      |
@@ -34,9 +34,9 @@ Verified on 2026-09-06 in the development workspace, using Node 24.13.0 and Play
 - Password authentication, account-scoped reads, rejection of a mismatched account ID, unauthenticated calls and foreign origins.
 - Idempotent operation IDs, revision conflicts and deletion tombstones.
 - Recovery rotates the one-use code and invalidates old sessions.
-- All 13 supported formats decode from independent BWIPP fixtures.
+- All 14 supported formats decode from independent BWIPP fixtures.
 - The SVG produced by Pocket is rasterized and decoded back to the same normalized value.
-- Rotation, mild blur, reduced contrast, leading zeros, Unicode links, malformed links, and GS1 rejection.
+- Rotation, mild blur, reduced contrast, leading zeros, Unicode links, malformed links, GS1-128 round trips, and rejection of unsupported structured data.
 
 ## WebKit test environment
 
@@ -44,7 +44,7 @@ The host lacked several WebKit libraries and passwordless system package install
 
 On this machine, WebKit's `context.setOffline(true)` causes reload to fail with “WebKit encountered an internal error,” even with an activated service worker and cached HTML. Rather than ignoring a failed reload, the test-only proxy makes the entire origin unreachable while leaving the browser's service-worker machinery operational. The test passes reloads and first-use image decoding with that origin unreachable. Chromium uses actual Playwright offline emulation. This is evidence for cache independence, not proof of behavior on every iOS version.
 
-The final complete browser run passed 17 tests, with one intentional skip. An earlier WebKit permission-error test stalled after the conflict test used browser-level offline emulation; the final suite uses per-session transport interruption for that conflict scenario as well, and the full run passed.
+The current Chromium run passed all 10 tests. The new GS1-128 flow also passed in WebKit. The complete WebKit run had 8 passes and one intentional simulated-camera skip; its camera-denial assertion failed because the alert remained empty after the mocked permission rejection. That failure is outside the GS1 data path and is recorded rather than treated as a passing check.
 
 The WebKit synthetic-video test is skipped because this Linux runtime lacks the canvas capture API used to supply fake camera frames. WebKit's photo decoder, permission-error handling and offline scanner assets are tested. Physical iPhone focus and camera behavior are still unverified.
 
@@ -59,7 +59,7 @@ The environment flag bypassed a host-library preflight check, not test assertion
 
 ## Build and runtime observations
 
-Main JS is approximately 636 kB uncompressed / 201 kB gzip; scanner worker is 37 kB; WASM is approximately 1.09 MB / 464 kB gzip. The scanner runs in a worker and its assets are precached. The Vite size advisory for the main chunk remains; this is an optimization opportunity, not a failed build. Barcode encoders were reduced to the 13 used formats instead of importing the entire encoder catalog.
+Main JS is approximately 718 kB uncompressed / 219 kB gzip; scanner worker is 37 kB; WASM is approximately 1.09 MB / 464 kB gzip. The scanner runs in a worker and its assets are precached. The Vite size advisory for the main chunk remains; this is an optimization opportunity, not a failed build. Barcode encoders were reduced to the 14 used formats instead of importing the entire encoder catalog.
 
 `npm run test:production` copies only runtime files to a temporary directory, installs with `npm ci --omit=dev`, starts the production server, checks health/app/service-worker/manifest routes and registers an account. It passes. The application uses Node's currently experimental `node:sqlite` API on the documented Node 24 runtime.
 

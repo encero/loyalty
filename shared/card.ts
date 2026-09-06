@@ -1,6 +1,7 @@
 import { z } from "zod";
 export const formats = [
   "Code128",
+  "GS1128",
   "EAN13",
   "EAN8",
   "UPCA",
@@ -44,6 +45,7 @@ export type RecordData = {
 export type Change = RecordData & { opId: string; baseRev: number };
 export const formatLabels: Record<Format, string> = {
   Code128: "Code 128",
+  GS1128: "GS1-128",
   EAN13: "EAN-13",
   EAN8: "EAN-8",
   UPCA: "UPC-A",
@@ -59,6 +61,7 @@ export const formatLabels: Record<Format, string> = {
 };
 export const barcodeTypes: Record<Format, string> = {
   Code128: "code128",
+  GS1128: "gs1-128",
   EAN13: "ean13",
   EAN8: "ean8",
   UPCA: "upca",
@@ -97,6 +100,12 @@ export function valueError(format: Format, value: string): string | null {
     return "Code 39 accepts uppercase letters, digits, spaces and - . $ / + %.";
   if (["Code128", "Code93"].includes(format) && /[^\x20-\x7e]/.test(value))
     return "Use printable ASCII characters for this format.";
+  if (format === "GS1128") {
+    if (/[^\x20-\x7e]/.test(value))
+      return "Use printable ASCII characters for GS1-128.";
+    if (!/^\(\d{2,4}\).+/.test(value))
+      return "GS1-128 data must use application identifiers, for example (91) followed by the loyalty number.";
+  }
   if (format === "Codabar" && !/^[A-D][0-9\-$:/.+]+[A-D]$/.test(value))
     return "Codabar must include its A–D start and end characters.";
   return null;

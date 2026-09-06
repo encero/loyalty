@@ -26,6 +26,7 @@ prepareZXingModule({
 });
 const fixtures: Partial<Record<Format, string>> = {
   Code128: "0012345678901234",
+  GS1128: "(91)634004123456789012",
   EAN13: "8591234567893",
   EAN8: "96385074",
   UPCA: "012345678905",
@@ -147,10 +148,10 @@ test("regenerated SVG decodes to the same payload for every supported format", a
   }
 });
 
-test("GS1 data is rejected instead of converted to an ordinary Code 128", async () => {
+test("GS1-128 is retained as GS1 and round-trips with its FNC1", async () => {
   const png = await bwipjs.toBuffer({
     bcid: "gs1-128",
-    text: "(01)09501101530003",
+    text: "(91)634004123456789012",
     scale: 3,
     height: 20,
     padding: 20,
@@ -167,5 +168,29 @@ test("GS1 data is rejected instead of converted to an ordinary Code 128", async 
     colorSpace: "srgb",
   });
   assert.ok(results.length);
-  assert.throws(() => normalizeResult(results[0]), /GS1/);
+  assert.deepEqual(normalizeResult(results[0]), {
+    format: "GS1128",
+    value: "(91)634004123456789012",
+  });
+});
+
+test("GS1-128 preserves separators between variable-length fields", async () => {
+  const value = "(01)09501101530003(10)LOT123(21)SERIAL456";
+  const { barcodeSvg } = await import("../src/barcode.ts");
+  const { data, info } = await sharp(
+    Buffer.from(barcodeSvg({ format: "GS1128", value })),
+  )
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const results = await readBarcodes({
+    data: new Uint8ClampedArray(data),
+    width: info.width,
+    height: info.height,
+    colorSpace: "srgb",
+  });
+  assert.deepEqual(normalizeResult(results[0]), {
+    format: "GS1128",
+    value,
+  });
 });

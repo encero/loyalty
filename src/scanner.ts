@@ -59,14 +59,25 @@ export function normalizeResult(result: ReadResult): {
     QRCodeModel2: "QRCode",
     AztecCode: "Aztec",
   };
-  const format = (aliases[result.format] || result.format) as Format;
+  let format = (aliases[result.format] || result.format) as Format;
+  if (result.contentType === "GS1") {
+    if (format !== "Code128")
+      throw new Error(
+        `GS1 ${result.format} was detected, but Pocket cannot safely reproduce that format yet.`,
+      );
+    format = "GS1128";
+  }
   if (!formats.includes(format))
     throw new Error(
       `${result.format} was detected, but Pocket cannot safely reproduce that format yet.`,
     );
-  if (result.contentType !== "Text" && result.contentType !== "ISO15434")
+  if (
+    result.contentType !== "Text" &&
+    result.contentType !== "GS1" &&
+    result.contentType !== "ISO15434"
+  )
     throw new Error(
-      "This code contains GS1 or binary data that Pocket cannot safely reproduce yet.",
+      "This code contains binary data that Pocket cannot safely reproduce yet.",
     );
   if (result.contentType === "ISO15434")
     throw new Error("Structured ISO 15434 codes are not supported.");

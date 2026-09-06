@@ -28,7 +28,7 @@ Encoder references: [bwip-js](https://github.com/metafloor/bwip-js), [BWIPP Code
 
 ## Coverage and boundaries
 
-Supported: Code 128, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, ITF, Codabar, QR, Data Matrix, Aztec and PDF417. Plain-text codes only. GS1, binary, ISO 15434, unknown encodings, Micro QR, DataBar and other unimplemented variants are rejected rather than converted silently. Scanned codes are never opened as URLs automatically.
+Supported: Code 128, GS1-128, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, ITF, Codabar, QR, Data Matrix, Aztec and PDF417. Plain-text codes plus GS1-128 element strings are supported. Other GS1 formats, binary, ISO 15434, unknown encodings, Micro QR, DataBar and other unimplemented variants are rejected rather than converted silently. Scanned codes are never opened as URLs automatically.
 
 For Czech/European cards, accepting both linear and matrix symbols is more useful than hard-coding a guessed format for a retailer. Tesco, dm, IKEA, BILLA and Kaufland are useful manual-test candidates, but membership program versions and countries can differ. **No real retailer cards were supplied, and no retailer acceptance is claimed.** Documentation screenshots contain synthetic card numbers.
 

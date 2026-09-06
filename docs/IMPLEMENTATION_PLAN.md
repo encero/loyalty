@@ -14,7 +14,7 @@ Build a minimal English SPA to replace a loyalty-card wallet. Primary device: iP
 - Preserve symbology when importing images. Normalize only documented equivalent variants; retain UPC-E compact digits from decoder metadata.
 - Never treat a QR-only decoder as a general loyalty-card scanner.
 - Render crisp black SVG on white with quiet zones; display the readable value separately.
-- Reject unsupported structured/binary/GS1 formats instead of silently changing their meaning.
+- Preserve GS1-128 as a distinct format; reject other unsupported structured/binary/GS1 formats instead of silently changing their meaning.
 - Validate with independent encoder/decoder round trips, including the SVG actually used by the app.
 
 ## 2. Wallet and interaction design

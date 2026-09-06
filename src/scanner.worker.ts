@@ -17,7 +17,9 @@ self.onmessage = async (
       tryInvert: true,
       tryDownscale: true,
       maxNumberOfSymbols: 8,
-      textMode: "Plain",
+      // HRI preserves GS1 application identifiers as `(AI)value`, which is
+      // the input form the GS1-aware encoder needs to reproduce FNC1 data.
+      textMode: "HRI",
       returnErrors: false,
     });
     self.postMessage({ id, results });

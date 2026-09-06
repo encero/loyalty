@@ -4,7 +4,7 @@ A small, self-hosted loyalty-card wallet. Built for quick checkout on iPhone, wi
 
 - One-tap barcode display, favorites, search and an enlarged checkout view.
 - Camera scanning, photo/screenshot import and manual entry.
-- 13 barcode formats; local ZXing-C++ WASM decoding, no photo uploads.
+- 14 barcode formats; local ZXing-C++ WASM decoding, no photo uploads.
 - Offline card viewing, creation, edits, favorites and deletion after initial setup.
 - Accounts, automatic sync, conflict copies, recovery codes and JSON backups.
 - Independent card copies shared as links, including offline link creation.
@@ -110,11 +110,11 @@ Sync runs when Pocket is open and connected, including on returning to the app a
 
 ## Scanning
 
-Supported: Code 128, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, ITF, Codabar, QR, Data Matrix, Aztec and PDF417.
+Supported: Code 128, GS1-128, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, ITF, Codabar, QR, Data Matrix, Aztec and PDF417.
 
 The camera confirms the same code twice before accepting it. Keep the entire code and its white margins visible; move a little farther away if the rear camera will not focus. Use the camera selector when an iPhone's automatic lens choice is unhelpful. Torch is shown only where supported. A screenshot often works better than photographing a screen.
 
-Scans retain their detected format. For manual entry, use the original format and exact value, including leading zeros. GS1, binary/structured data and unimplemented variants are rejected rather than rendered incorrectly. Rotating codes, coupons, points and official-store-app benefits are outside a static card wallet's capabilities.
+Scans retain their detected format. For manual entry, use the original format and exact value, including leading zeros. GS1-128 values use parenthesized application identifiers, such as `(91)634004…`; Pocket preserves that identifier even when only the following digits are printed as the loyalty number. Other GS1 formats, binary/structured data and unimplemented variants are rejected rather than rendered incorrectly. Rotating codes, coupons, points and official-store-app benefits are outside a static card wallet's capabilities.
 
 See [scanning research and discovered integration traps](docs/SCANNING_RESEARCH.md). No actual customer cards were supplied; retailer examples in screenshots are synthetic and do not imply verified merchant acceptance.
 

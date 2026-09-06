@@ -357,6 +357,36 @@ test("camera stream decodes repeated frames and stops after accepting a card", a
   ).toBeTruthy();
 });
 
+test("GS1-128 Clubcard scan keeps the application identifier", async ({
+  page,
+}) => {
+  await signup(page);
+  const value = "(91)634004123456789012";
+  const png = await bwip.toBuffer({
+    bcid: "gs1-128",
+    text: value,
+    scale: 4,
+    height: 25,
+    padding: 20,
+    backgroundcolor: "FFFFFF",
+  });
+  await page.getByRole("button", { name: "Add a card", exact: true }).click();
+  await page
+    .getByLabel("Import card image")
+    .setInputFiles({
+      name: "clubcard.png",
+      mimeType: "image/png",
+      buffer: png,
+    });
+  await expect(page.getByText("Code detected · GS1-128")).toBeVisible();
+  await expect(page.getByLabel("Card number or code")).toHaveValue(value);
+  await page.getByLabel("Card name").fill("Tesco Clubcard");
+  await page.getByRole("button", { name: "Add card", exact: true }).click();
+  await expect(
+    page.getByRole("img", { name: "GS1-128 for Tesco Clubcard" }),
+  ).toBeVisible();
+});
+
 test("a lost sync acknowledgement retries without duplicating the card", async ({
   page,
   request,
